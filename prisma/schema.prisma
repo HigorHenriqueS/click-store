@@ -1,0 +1,56 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/gerado/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoPagamento {
+  PROCESSANDO
+  PENDENTE
+  APROVADO
+  RECUSADO
+  FALHOU
+  DESCONHECIDO
+}
+
+model Produto {
+  id              String   @id @default(uuid()) @db.Uuid
+  slug            String   @unique
+  nome            String
+  precoEmCentavos Int
+  ativo           Boolean  @default(true)
+  criadoEm        DateTime @default(now())
+  atualizadoEm    DateTime @updatedAt
+  pedidos         Pedido[]
+}
+
+model Pedido {
+  id              String     @id @default(uuid()) @db.Uuid
+  produtoId       String     @db.Uuid
+  produto         Produto    @relation(fields: [produtoId], references: [id], onDelete: Restrict)
+  nomeProduto     String
+  totalEmCentavos Int
+  quantidade      Int        @default(1)
+  nomeCliente     String
+  emailCliente    String
+  hashChaveConsulta String?
+  criadoEm        DateTime   @default(now())
+  atualizadoEm    DateTime   @updatedAt
+  pagamento       Pagamento?
+
+  @@index([produtoId])
+}
+
+model Pagamento {
+  id           String          @id @default(uuid()) @db.Uuid
+  pedidoId     String          @unique @db.Uuid
+  pedido       Pedido          @relation(fields: [pedidoId], references: [id], onDelete: Restrict)
+  idExterno    String?         @unique
+  estado       EstadoPagamento @default(PROCESSANDO)
+  criadoEm     DateTime        @default(now())
+  atualizadoEm DateTime        @updatedAt
+}

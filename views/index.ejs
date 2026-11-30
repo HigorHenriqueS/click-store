@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/checkout.js" defer></script>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container d-flex justify-content-between align-items-center gap-3">
+        <h1><%= title %></h1>
+        <span>Loja de produtos digitais</span>
+      </div>
+    </header>
+    <main class="container py-4 py-lg-5" data-checkout>
+      <div class="checkout-conteudo">
+        <ol class="etapas" aria-label="Etapas do checkout">
+          <li aria-current="step">
+            <span class="numero" aria-hidden="true">1</span>
+            <span>Produto</span>
+          </li>
+          <li>
+            <span class="numero" aria-hidden="true">2</span>
+            <span>Resumo</span>
+          </li>
+          <li>
+            <span class="numero" aria-hidden="true">3</span>
+            <span>Dados do cliente</span>
+          </li>
+          <li>
+            <span class="numero" aria-hidden="true">4</span>
+            <span>Pagamento</span>
+          </li>
+          <li>
+            <span class="numero" aria-hidden="true">5</span>
+            <span>Confirmação</span>
+          </li>
+        </ol>
+
+        <div class="painel">
+          <p class="rotulo" data-progresso>Etapa 1 de 5</p>
+
+          <section data-etapa aria-labelledby="titulo-etapa-0">
+            <h2 id="titulo-etapa-0" tabindex="-1">Escolha o seu produto</h2>
+            <p>Materiais digitais para estudar e organizar a rotina.</p>
+            <p data-catalogo-status role="status">Carregando produtos…</p>
+            <button class="btn btn-outline-secondary mb-3" type="button" data-recarregar hidden>Tentar novamente</button>
+            <fieldset data-catalogo hidden>
+              <legend class="visually-hidden">Produtos disponíveis</legend>
+              <div class="catalogo" data-lista-produtos></div>
+            </fieldset>
+            <noscript>Ative o JavaScript para carregar o catálogo.</noscript>
+          </section>
+
+          <section data-etapa hidden aria-labelledby="titulo-etapa-1">
+            <h2 id="titulo-etapa-1" tabindex="-1">Revise seu pedido</h2>
+            <p>Confira o produto selecionado e o total antes de continuar.</p>
+            <dl class="resumo-pedido">
+              <div><dt>Produto</dt><dd data-resumo-produto></dd></div>
+              <div><dt>Preço por unidade</dt><dd data-resumo-unitario></dd></div>
+              <div>
+                <dt><label for="quantidade-pedido">Quantidade</label></dt>
+                <dd>
+                  <input id="quantidade-pedido" class="form-control" type="number"
+                    value="1" min="1" max="99" step="1" required aria-describedby="ajuda-quantidade">
+                  <small id="ajuda-quantidade">De 1 a 99 unidades</small>
+                </dd>
+              </div>
+              <div class="resumo-total"><dt>Total</dt><dd data-resumo-total></dd></div>
+            </dl>
+          </section>
+
+          <section data-etapa hidden aria-labelledby="titulo-etapa-2">
+            <h2 id="titulo-etapa-2" tabindex="-1">Dados do cliente</h2>
+            <p>Use um nome e um e-mail fictícios para testar o checkout.</p>
+            <form id="dados-cliente" method="post" class="mb-4" novalidate>
+              <div class="mb-3">
+                <label for="nome-cliente" class="form-label">Nome completo</label>
+                <input id="nome-cliente" name="nomeCliente" class="form-control" type="text"
+                  required maxlength="120" aria-describedby="erro-nome-cliente">
+                <p id="erro-nome-cliente" class="invalid-feedback" aria-live="polite"></p>
+              </div>
+              <div>
+                <label for="email-cliente" class="form-label">E-mail</label>
+                <input id="email-cliente" name="emailCliente" class="form-control" type="email"
+                  required maxlength="254" aria-describedby="erro-email-cliente">
+                <p id="erro-email-cliente" class="invalid-feedback" aria-live="polite"></p>
+              </div>
+              <p class="text-danger mt-3 mb-0" data-erro-pedido role="alert"></p>
+              <p class="mt-3 mb-0" data-envio-pedido role="status"></p>
+            </form>
+          </section>
+
+          <section data-etapa hidden aria-labelledby="titulo-etapa-3">
+            <h2 id="titulo-etapa-3" tabindex="-1">Detalhes do pagamento</h2>
+            <p>Pagamento em modo de teste, processado pelo Stripe.</p>
+            <div class="aviso-pagamento" data-aviso-pagamento role="status" aria-atomic="true"></div>
+            <div class="row gy-3">
+              <div class="col-md-7">
+                <div data-elemento-pagamento></div>
+              </div>
+              <aside class="col-md-5" aria-label="Seu pedido">
+                <dl class="resumo-pedido">
+                  <div><dt>Produto</dt><dd data-pedido-produto></dd></div>
+                  <div><dt>Quantidade</dt><dd data-pedido-quantidade></dd></div>
+                  <div class="resumo-total"><dt>Total</dt><dd data-pedido-total data-total-stripe></dd></div>
+                </dl>
+              </aside>
+            </div>
+          </section>
+
+          <section data-etapa hidden aria-labelledby="titulo-etapa-4">
+            <h2 id="titulo-etapa-4" tabindex="-1">Status do pagamento</h2>
+            <p>Confira o resultado do pagamento e os dados do pedido.</p>
+            <div class="aviso-pagamento" data-status-pagamento role="status" aria-atomic="true"></div>
+            <button class="btn btn-outline-secondary mb-3" type="button" data-consultar-pagamento>Consultar novamente</button>
+            <dl class="resumo-pedido">
+              <div><dt>Número do pedido</dt><dd data-pedido-numero></dd></div>
+              <div><dt>Produto</dt><dd data-pedido-produto></dd></div>
+              <div><dt>Quantidade</dt><dd data-pedido-quantidade></dd></div>
+              <div class="resumo-total"><dt>Total registrado</dt><dd data-pedido-total></dd></div>
+            </dl>
+          </section>
+
+          <nav class="acoes d-flex justify-content-between gap-3" aria-label="Navegação do checkout">
+            <button class="btn btn-outline-secondary" type="button" data-voltar disabled>Voltar</button>
+            <a class="btn btn-primary" href="/" data-comprar-novamente hidden>Comprar novamente</a>
+            <button class="btn btn-primary" type="button" form="dados-cliente" data-avancar disabled>Continuar</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
