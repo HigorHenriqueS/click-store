@@ -1,8 +1,8 @@
 import { criarClienteBanco } from '../src/config/banco';
 
 const produtos = [
-  { slug: 'guia-de-estudos', nome: 'Guia de estudos em PDF', precoEmCentavos: 1990 },
-  { slug: 'kit-de-templates', nome: 'Kit de templates digitais', precoEmCentavos: 2990 },
+  { slug: 'guia-de-estudos', nome: 'Guia de estudos em PDF', precoEmCentavos: 1000 },
+  { slug: 'kit-de-templates', nome: 'Kit de templates digitais', precoEmCentavos: 2000 },
 ];
 
 async function popularCatalogo() {
